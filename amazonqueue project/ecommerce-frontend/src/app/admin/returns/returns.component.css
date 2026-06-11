@@ -1,0 +1,8 @@
+h1 { margin-bottom: 24px; }
+.filter-bar { display: flex; align-items: center; gap: 16px; margin-bottom: 16px; }
+.count { color: #888; font-size: 14px; }
+.return-card { margin-bottom: 16px; padding: 16px; }
+.return-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.meta { color: #888; font-size: 13px; margin-top: 4px; }
+.rejection-text { color: #b71c1c; margin-top: 8px; }
+.empty-state { text-align: center; padding: 60px; color: #888; font-size: 16px; }

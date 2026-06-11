@@ -1,0 +1,28 @@
+<app-nav></app-nav>
+<div class="page-container">
+  <h1>Verifier Dashboard</h1>
+  <p class="subtitle">Return requests pending your verification</p>
+
+  <div *ngIf="returns.length === 0" class="empty-state">
+    <p>✅ No pending return requests</p>
+  </div>
+
+  <mat-card *ngFor="let r of returns" class="return-card">
+    <div class="card-header">
+      <div>
+        <h3>Return #{{ r.id }}</h3>
+        <p class="meta">Order #{{ r.orderId }} | Customer: {{ r.customerName }}</p>
+        <p class="meta">Submitted: {{ r.createdAt | date:'medium' }}</p>
+      </div>
+      <span class="status-chip status-RETURN_REQUESTED">PENDING VERIFICATION</span>
+    </div>
+    <p><strong>Return Reason:</strong> {{ r.reason }}</p>
+    <p class="description">{{ r.description }}</p>
+    <mat-card-actions>
+      <a mat-raised-button color="primary" [routerLink]="['/verifier/returns', r.id]">
+        🔍 Review & Submit Report
+      </a>
+    </mat-card-actions>
+  </mat-card>
+</div>
+<app-footer></app-footer>

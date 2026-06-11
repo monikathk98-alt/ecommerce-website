@@ -1,0 +1,77 @@
+<app-nav></app-nav>
+<div class="page-container" *ngIf="returnRequest">
+  <a mat-button routerLink="/admin/returns">← Back to Returns</a>
+
+  <div class="detail-header">
+    <h1>Return #{{ returnRequest.id }}</h1>
+    <span class="status-chip" [class]="'status-' + returnRequest.status">{{ returnRequest.status }}</span>
+  </div>
+
+  <!-- Customer Info -->
+  <mat-card class="info-card">
+    <h2>Customer Info</h2>
+    <p><strong>Name:</strong> {{ returnRequest.customerName }}</p>
+    <p><strong>Email:</strong> {{ returnRequest.customerEmail }}</p>
+    <p><strong>Order:</strong> #{{ returnRequest.orderId }}</p>
+    <p><strong>Return Reason:</strong> {{ returnRequest.reason }}</p>
+    <p><strong>Description:</strong> {{ returnRequest.description }}</p>
+    <p><strong>Submitted:</strong> {{ returnRequest.createdAt | date:'medium' }}</p>
+  </mat-card>
+
+  <!-- Verifier Report -->
+  <mat-card *ngIf="returnRequest.verificationStatus" class="verification-card">
+    <h2>🔍 Verifier Report</h2>
+    <p><strong>Verification Status:</strong>
+      <span class="verify-badge" [class]="'verify-' + returnRequest.verificationStatus">
+        {{ returnRequest.verificationStatus }}
+      </span>
+    </p>
+    <p><strong>Notes:</strong> {{ returnRequest.verifierNotes }}</p>
+    <div *ngIf="returnRequest.reportFileName" class="file-row">
+      <strong>Report File:</strong> {{ returnRequest.reportFileName }}
+      <a *ngIf="returnRequest.reportFileData"
+         [href]="'data:application/octet-stream;base64,' + returnRequest.reportFileData"
+         [download]="returnRequest.reportFileName"
+         mat-stroked-button color="primary" style="margin-left:12px">⬇ Download</a>
+    </div>
+  </mat-card>
+
+  <!-- No verifier report yet -->
+  <mat-card *ngIf="!returnRequest.verificationStatus && returnRequest.status === 'REQUESTED'" class="pending-card">
+    <p>⏳ Waiting for verifier to submit report...</p>
+  </mat-card>
+
+  <!-- Admin Actions — only when UNDER_REVIEW -->
+  <div *ngIf="returnRequest.status === 'UNDER_REVIEW'" class="actions">
+    <button mat-raised-button color="primary" (click)="accept()">✅ Accept Return & Refund Customer</button>
+    <button mat-raised-button color="warn" (click)="showRejectForm = !showRejectForm">❌ Reject Return</button>
+  </div>
+
+  <!-- Reject Form -->
+  <mat-card *ngIf="showRejectForm" class="reject-form">
+    <h2>Rejection Reason</h2>
+    <form [formGroup]="rejectForm" (ngSubmit)="reject()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Reason for Rejection</mat-label>
+        <textarea matInput formControlName="rejectionReason" rows="3"
+                  placeholder="Explain why the return is being rejected..."></textarea>
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-raised-button color="warn" type="submit" [disabled]="rejectForm.invalid">Confirm Rejection</button>
+        <button mat-stroked-button type="button" (click)="showRejectForm = false">Cancel</button>
+      </div>
+    </form>
+  </mat-card>
+
+  <!-- Result Cards -->
+  <mat-card *ngIf="returnRequest.status === 'ACCEPTED'" class="result-card accepted">
+    <h3>✅ Return Accepted</h3>
+    <p>Refund has been credited to the customer's wallet.</p>
+  </mat-card>
+
+  <mat-card *ngIf="returnRequest.status === 'REJECTED'" class="result-card rejected">
+    <h3>❌ Return Rejected</h3>
+    <p><strong>Rejection Reason:</strong> {{ returnRequest.rejectionReason }}</p>
+  </mat-card>
+</div>
+<app-footer></app-footer>

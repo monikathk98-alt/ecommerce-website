@@ -1,0 +1,97 @@
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">🛒 ShopEasy</div>
+  <div class="nav-links">
+    <a routerLink="/login" mat-button>Login</a>
+    <a routerLink="/register" mat-raised-button color="primary">Register</a>
+  </div>
+</nav>
+
+<!-- HERO SECTION -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Welcome to <span class="brand-text">ShopEasy</span></h1>
+    <p>Discover amazing products at unbeatable prices</p>
+    <div class="hero-actions">
+      <a routerLink="/register" mat-raised-button color="accent" class="hero-btn">
+        🚀 Start Shopping
+      </a>
+      <a routerLink="/login" mat-stroked-button class="hero-btn-outline">
+        Sign In
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><strong>{{ products.length }}+</strong><span>Products</span></div>
+      <div class="stat"><strong>8+</strong><span>Categories</span></div>
+      <div class="stat"><strong>100%</strong><span>Secure</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<div class="section">
+  <div class="section-inner">
+    <h2 class="section-title">Shop by Category</h2>
+    <div class="category-row">
+      <button *ngFor="let cat of categories"
+              class="cat-btn"
+              [class.active]="selectedCategory === cat"
+              (click)="selectedCategory = (selectedCategory === cat ? '' : cat); applyFilter()">
+        {{ getCategoryEmoji(cat) }} {{ cat }}
+      </button>
+      <button *ngIf="selectedCategory" class="cat-btn clear-btn" (click)="selectedCategory=''; applyFilter()">
+        ✕ Clear
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SEARCH + PRODUCTS -->
+<div class="section products-section">
+  <div class="section-inner">
+
+    <div class="search-bar">
+      <input [(ngModel)]="search" (ngModelChange)="applyFilter()"
+             placeholder="🔍  Search products..." class="search-input">
+      <span class="result-count">{{ filtered.length }} products</span>
+    </div>
+
+    <div *ngIf="filtered.length === 0" class="empty-state">
+      <p>😕 No products found</p>
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let product of filtered" class="product-card">
+
+        <!-- Image placeholder with bold product name -->
+        <div class="product-image-placeholder">
+          <span class="product-emoji">{{ getCategoryEmoji(product.category) }}</span>
+          <strong class="product-name-bold">{{ product.name }}</strong>
+        </div>
+
+        <div class="product-info">
+          <span class="product-category">{{ product.category }}</span>
+          <h3 class="product-title">{{ product.name }}</h3>
+          <p class="product-desc">{{ product.description }}</p>
+          <div class="product-footer">
+            <div>
+              <span class="product-price">₹{{ product.price | number:'1.0-0' }}</span>
+              <span class="product-rating">⭐ {{ product.averageRating }}</span>
+            </div>
+            <span class="product-stock" [class.low]="product.stockQuantity < 5">
+              {{ product.stockQuantity > 0 ? 'In Stock' : 'Out of Stock' }}
+            </span>
+          </div>
+          <a routerLink="/login" mat-raised-button color="primary" class="buy-btn">
+            🛒 Buy Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© {{ year }} ShopEasy. All rights reserved.</p>
+</footer>

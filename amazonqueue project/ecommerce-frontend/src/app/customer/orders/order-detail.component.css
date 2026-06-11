@@ -1,0 +1,21 @@
+.order-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 24px; }
+h1 { font-size: 28px; }
+.order-date { color: #888; }
+.items-card, .return-form-card, .rejection-card, .refund-card, .info-card { margin-bottom: 20px; padding: 20px; }
+.order-item { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eee; }
+.item-img { width: 60px; height: 60px; object-fit: cover; border-radius: 8px; }
+.item-info { flex: 1; }
+.item-name { font-weight: 600; }
+.item-qty { color: #888; font-size: 13px; }
+.item-total { font-weight: 700; color: #7c4dff; }
+.order-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 700; padding-top: 12px; }
+.rejection-card { background: #ffebee; }
+.rejection-card h3 { color: #b71c1c; }
+.rejection-reason { color: #b71c1c; margin-top: 8px; font-size: 15px; }
+.refund-card { background: #e0f2f1; }
+.refund-card h3 { color: #004d40; }
+.info-card { background: #e3f2fd; }
+.info-card h3 { color: #1565c0; }
+.return-action { margin-bottom: 20px; }
+.full-width { width: 100%; margin-bottom: 16px; }
+.form-actions { display: flex; gap: 12px; }

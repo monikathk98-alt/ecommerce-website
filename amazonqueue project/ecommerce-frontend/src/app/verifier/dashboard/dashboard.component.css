@@ -1,0 +1,7 @@
+h1 { margin-bottom: 4px; }
+.subtitle { color: #888; margin-bottom: 24px; }
+.return-card { margin-bottom: 16px; padding: 16px; }
+.card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; }
+.meta { color: #888; font-size: 13px; }
+.description { color: #555; margin-top: 8px; }
+.empty-state { text-align: center; padding: 60px; color: #888; }

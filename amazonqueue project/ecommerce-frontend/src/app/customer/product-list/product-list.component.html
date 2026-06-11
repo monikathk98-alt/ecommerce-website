@@ -1,0 +1,74 @@
+<app-nav></app-nav>
+<div class="page-container">
+  <h1>All Products</h1>
+
+  <div class="filters-bar" [formGroup]="filters">
+    <mat-form-field appearance="outline">
+      <mat-label>Search</mat-label>
+      <input matInput formControlName="search" placeholder="Search products...">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let cat of categories" [value]="cat">{{ cat }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Min Price</mat-label>
+      <input matInput formControlName="minPrice" type="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Max Price</mat-label>
+      <input matInput formControlName="maxPrice" type="number">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sort By</mat-label>
+      <mat-select formControlName="sortBy">
+        <mat-option value="">Default</mat-option>
+        <mat-option value="price_asc">Price: Low to High</mat-option>
+        <mat-option value="price_desc">Price: High to Low</mat-option>
+        <mat-option value="name">Name</mat-option>
+        <mat-option value="rating">Rating</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button (click)="clearFilters()">Clear</button>
+  </div>
+
+  <p class="result-count">{{ filtered.length }} products found</p>
+
+  <div *ngIf="filtered.length === 0 && !loading" class="empty-state">
+    <mat-icon>inventory_2</mat-icon>
+    <p>No products found</p>
+  </div>
+
+  <div class="card-grid">
+    <mat-card *ngFor="let product of filtered" class="product-card">
+      <div class="product-placeholder" [style.background]="getBgColor(product.category)">
+        <span class="placeholder-emoji">{{ product.category === 'Electronics' ? '📱' : product.category === 'Laptops' ? '💻' : product.category === 'Footwear' ? '👟' : product.category === 'Clothing' ? '👕' : product.category === 'Kitchen' ? '🍳' : product.category === 'Furniture' ? '🪑' : product.category === 'Books & Gadgets' ? '📚' : '🛍️' }}</span>
+        <strong class="placeholder-name">{{ product.name }}</strong>
+      </div>
+      <mat-card-content>
+        <h3>{{ product.name }}</h3>
+        <p class="category-tag">{{ product.category }}</p>
+        <p class="price">₹{{ product.price | number:'1.2-2' }}</p>
+        <p class="rating">⭐ {{ product.averageRating | number:'1.1-1' }}</p>
+        <p class="stock" [class.low-stock]="product.stockQuantity < 5">
+          {{ product.stockQuantity > 0 ? 'In Stock (' + product.stockQuantity + ')' : 'Out of Stock' }}
+        </p>
+      </mat-card-content>
+      <mat-card-actions>
+        <a mat-button [routerLink]="['/customer/products', product.id]">Details</a>
+        <button mat-raised-button color="primary" (click)="addToCart(product)"
+                [disabled]="product.stockQuantity === 0">Add to Cart</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>
+<app-footer></app-footer>

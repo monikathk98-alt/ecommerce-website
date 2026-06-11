@@ -1,0 +1,81 @@
+<div class="register-container">
+  <mat-card class="register-card">
+    <mat-card-header>
+      <mat-card-title>🛒 ShopEasy</mat-card-title>
+      <mat-card-subtitle>Create your account</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <!-- Full Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="name" placeholder="Enter your full name">
+          <mat-error *ngIf="f['name'].errors?.['required']">Name is required</mat-error>
+          <mat-error *ngIf="f['name'].errors?.['minlength']">Name must be at least 2 characters</mat-error>
+          <mat-error *ngIf="f['name'].errors?.['startsWithNumber']">Name cannot start with a number</mat-error>
+          <mat-error *ngIf="f['name'].errors?.['invalidName']">Name can only contain letters and spaces</mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" type="email" placeholder="you@example.com">
+          <mat-error *ngIf="f['email'].errors?.['required']">Email is required</mat-error>
+          <mat-error *ngIf="f['email'].errors?.['email']">Enter a valid email address</mat-error>
+        </mat-form-field>
+
+        <!-- Contact Number -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Contact Number</mat-label>
+          <input matInput formControlName="contactNumber" type="tel"
+                 placeholder="10-digit mobile number" maxlength="10">
+          <mat-error *ngIf="f['contactNumber'].errors?.['required']">Contact number is required</mat-error>
+          <mat-error *ngIf="f['contactNumber'].errors?.['pattern']">
+            Enter a valid 10-digit Indian mobile number (starts with 6-9)
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password"
+                 [type]="showPassword ? 'text' : 'password'"
+                 placeholder="Minimum 6 characters">
+          <button mat-icon-button matSuffix type="button" (click)="showPassword = !showPassword">
+            <mat-icon>{{ showPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="f['password'].errors?.['required']">Password is required</mat-error>
+          <mat-error *ngIf="f['password'].errors?.['minlength']">Password must be at least 6 characters</mat-error>
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Confirm Password</mat-label>
+          <input matInput formControlName="confirmPassword"
+                 [type]="showConfirm ? 'text' : 'password'"
+                 placeholder="Re-enter your password">
+          <button mat-icon-button matSuffix type="button" (click)="showConfirm = !showConfirm">
+            <mat-icon>{{ showConfirm ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="f['confirmPassword'].errors?.['required']">Please confirm your password</mat-error>
+        </mat-form-field>
+
+        <!-- Password mismatch error -->
+        <p class="mismatch-error" *ngIf="form.errors?.['passwordMismatch'] && f['confirmPassword'].touched">
+          ⚠️ Passwords do not match
+        </p>
+
+        <button mat-raised-button color="primary" type="submit"
+                class="full-width submit-btn" [disabled]="loading">
+          {{ loading ? 'Registering...' : 'Create Account' }}
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions>
+      <p>Already have an account? <a routerLink="/login">Sign In</a></p>
+    </mat-card-actions>
+  </mat-card>
+</div>

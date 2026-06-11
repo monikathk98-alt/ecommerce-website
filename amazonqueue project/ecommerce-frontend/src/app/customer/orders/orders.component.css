@@ -1,0 +1,9 @@
+h1 { margin-bottom: 24px; }
+.order-card { margin-bottom: 16px; padding: 16px; }
+.order-header { display: flex; justify-content: space-between; align-items: flex-start; }
+.order-date { color: #888; font-size: 13px; }
+.order-right { text-align: right; }
+.order-total { font-size: 18px; font-weight: 700; color: #7c4dff; margin-top: 4px; }
+.order-items-preview { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; font-size: 13px; color: #555; }
+.empty-state { text-align: center; padding: 60px; }
+.empty-state p { font-size: 18px; color: #888; margin-bottom: 16px; }

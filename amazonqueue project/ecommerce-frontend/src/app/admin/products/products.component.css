@@ -1,0 +1,12 @@
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+h1 { font-size: 28px; }
+.form-card { padding: 24px; margin-bottom: 24px; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.full-span { grid-column: 1 / -1; }
+.form-actions { display: flex; gap: 12px; margin-top: 16px; }
+.image-upload label { display: block; font-size: 14px; color: #555; margin-bottom: 8px; }
+.preview-img { width: 120px; height: 120px; object-fit: cover; border-radius: 8px; margin-top: 8px; }
+.table-card { padding: 16px; }
+table { width: 100%; }
+.table-img { width: 50px; height: 50px; object-fit: cover; border-radius: 4px; }
+.empty-state { text-align: center; padding: 40px; color: #888; }

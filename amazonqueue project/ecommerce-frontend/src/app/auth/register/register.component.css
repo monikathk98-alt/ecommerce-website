@@ -1,0 +1,15 @@
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24px;
+}
+.register-card { width: 100%; max-width: 440px; padding: 24px; }
+.full-width { width: 100%; margin-bottom: 4px; }
+.submit-btn { height: 48px; font-size: 16px; margin-top: 8px; }
+mat-card-title { font-size: 24px; font-weight: 700; }
+mat-card-actions { padding: 16px; text-align: center; }
+a { color: #7c4dff; text-decoration: none; font-weight: 600; }
+.mismatch-error { color: #f44336; font-size: 13px; margin: -8px 0 12px 0; }

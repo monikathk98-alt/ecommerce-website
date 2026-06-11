@@ -1,0 +1,34 @@
+<mat-toolbar color="primary" class="navbar">
+  <span class="brand">🛒 ShopEasy</span>
+  <span class="spacer"></span>
+
+  <ng-container *ngIf="user?.role === 'CUSTOMER'">
+    <a mat-button routerLink="/customer/home" routerLinkActive="active-link">Home</a>
+    <a mat-button routerLink="/customer/products" routerLinkActive="active-link">Products</a>
+    <a mat-button routerLink="/customer/cart" routerLinkActive="active-link">Cart</a>
+    <a mat-button routerLink="/customer/orders" routerLinkActive="active-link">Orders</a>
+    <a mat-button routerLink="/customer/wallet" routerLinkActive="active-link">Wallet</a>
+    <a mat-button routerLink="/customer/returns" routerLinkActive="active-link">Returns</a>
+  </ng-container>
+
+  <ng-container *ngIf="user?.role === 'ADMIN'">
+    <a mat-button routerLink="/admin/dashboard" routerLinkActive="active-link">Dashboard</a>
+    <a mat-button routerLink="/admin/products" routerLinkActive="active-link">Products</a>
+    <a mat-button routerLink="/admin/orders" routerLinkActive="active-link">Orders</a>
+    <a mat-button routerLink="/admin/returns" routerLinkActive="active-link">Returns</a>
+  </ng-container>
+
+  <ng-container *ngIf="user?.role === 'THIRD_PARTY_VERIFIER'">
+    <a mat-button routerLink="/verifier/dashboard" routerLinkActive="active-link">Dashboard</a>
+  </ng-container>
+
+  <button mat-icon-button [matMenuTriggerFor]="userMenu">
+    <mat-icon>account_circle</mat-icon>
+  </button>
+  <mat-menu #userMenu="matMenu">
+    <div class="user-info" mat-menu-item disabled>{{ user?.name }} ({{ user?.role }})</div>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon> Logout
+    </button>
+  </mat-menu>
+</mat-toolbar>

@@ -1,0 +1,14 @@
+.detail-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 24px; }
+h1 { font-size: 28px; }
+.info-card, .report-form, .submitted-card { margin-bottom: 20px; padding: 20px; }
+.info-card p { margin-bottom: 10px; }
+.full-width { width: 100%; margin-bottom: 16px; }
+.file-upload { margin-bottom: 20px; }
+.file-label { display: block; font-size: 14px; font-weight: 600; color: #333; margin-bottom: 8px; }
+.file-input { display: block; margin-bottom: 8px; }
+.file-name { color: #4caf50; font-size: 13px; font-weight: 600; }
+.file-hint { color: #888; font-size: 13px; }
+.submit-btn { height: 48px; padding: 0 32px; font-size: 15px; }
+.submitted-card { background: #e8f5e9; }
+.submitted-card h2 { color: #2e7d32; margin-bottom: 12px; }
+.submitted-card p { margin-bottom: 8px; }

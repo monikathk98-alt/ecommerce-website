@@ -1,0 +1,36 @@
+<app-nav></app-nav>
+<div class="page-container">
+  <h1>Return Management</h1>
+
+  <div class="filter-bar">
+    <mat-form-field appearance="outline">
+      <mat-label>Filter by Status</mat-label>
+      <mat-select [(ngModel)]="statusFilter" (ngModelChange)="applyFilter()">
+        <mat-option value="">All Returns</mat-option>
+        <mat-option value="REQUESTED">Requested</mat-option>
+        <mat-option value="UNDER_REVIEW">Under Review</mat-option>
+        <mat-option value="ACCEPTED">Accepted</mat-option>
+        <mat-option value="REJECTED">Rejected</mat-option>
+      </mat-select>
+    </mat-form-field>
+    <span class="count">{{ filtered.length }} return(s)</span>
+  </div>
+
+  <div *ngIf="filtered.length === 0" class="empty-state">No return requests found</div>
+
+  <mat-card *ngFor="let r of filtered" class="return-card">
+    <div class="return-header">
+      <div>
+        <h3>Return #{{ r.id }} — Order #{{ r.orderId }}</h3>
+        <p class="meta">Customer: {{ r.customerName }} | {{ r.createdAt | date:'medium' }}</p>
+      </div>
+      <span class="status-chip" [class]="'status-' + r.status">{{ r.status }}</span>
+    </div>
+    <p><strong>Reason:</strong> {{ r.reason }}</p>
+    <p *ngIf="r.verificationStatus"><strong>Verifier Report:</strong> {{ r.verificationStatus }}</p>
+    <p *ngIf="r.rejectionReason" class="rejection-text"><strong>Rejection Reason:</strong> {{ r.rejectionReason }}</p>
+    <mat-card-actions>
+      <a mat-raised-button color="primary" [routerLink]="['/admin/returns', r.id]">View & Take Action</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

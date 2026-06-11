@@ -1,0 +1,81 @@
+<app-nav></app-nav>
+<div class="page-container" *ngIf="order">
+  <a mat-button routerLink="/customer/orders">← Back to Orders</a>
+
+  <div class="order-header">
+    <div>
+      <h1>Order #{{ order.id }}</h1>
+      <p class="order-date">Placed on {{ order.createdAt | date:'medium' }}</p>
+    </div>
+    <span class="status-chip" [class]="'status-' + order.status">{{ order.status }}</span>
+  </div>
+
+  <mat-card class="items-card">
+    <h2>Items</h2>
+    <div *ngFor="let item of order.items" class="order-item">
+      <img [src]="item.productImageUrl || '/assets/images/default-product.svg'"
+           (error)="item.productImageUrl = '/assets/images/default-product.svg'"
+           [alt]="item.productName" class="item-img">
+      <div class="item-info">
+        <p class="item-name">{{ item.productName }}</p>
+        <p class="item-qty">Qty: {{ item.quantity }} × ₹{{ item.priceAtOrder | number:'1.2-2' }}</p>
+      </div>
+      <p class="item-total">₹{{ (item.quantity * item.priceAtOrder) | number:'1.2-2' }}</p>
+    </div>
+    <div class="order-total">
+      <span>Total</span>
+      <span>₹{{ order.totalAmount | number:'1.2-2' }}</span>
+    </div>
+  </mat-card>
+
+  <mat-card *ngIf="order.status === 'RETURN_REQUESTED'" class="info-card">
+    <h3>🕐 Return Requested</h3>
+    <p>Your return request has been submitted and is awaiting verification.</p>
+  </mat-card>
+
+  <mat-card *ngIf="order.status === 'RETURN_UNDER_REVIEW'" class="info-card">
+    <h3>🔍 Under Review</h3>
+    <p>Your return is being reviewed by admin. Please wait.</p>
+  </mat-card>
+
+  <mat-card *ngIf="order.status === 'RETURN_REJECTED'" class="rejection-card">
+    <h3>❌ Return Rejected</h3>
+    <p>Your return request was rejected.</p>
+    <p *ngIf="returnRequest?.rejectionReason" class="rejection-reason">
+      <strong>Reason:</strong> {{ returnRequest?.rejectionReason }}
+    </p>
+  </mat-card>
+
+  <mat-card *ngIf="order.status === 'REFUNDED'" class="refund-card">
+    <h3>✅ Refund Processed</h3>
+    <p>Refund of ₹{{ order.totalAmount | number:'1.2-2' }} has been credited to your wallet.</p>
+  </mat-card>
+
+  <div *ngIf="order.status === 'DELIVERED' && !showReturnForm" class="return-action">
+    <button mat-raised-button color="warn" (click)="showReturnForm = true">🔄 Request Return</button>
+  </div>
+
+  <mat-card *ngIf="showReturnForm" class="return-form-card">
+    <h2>Return Request</h2>
+    <form [formGroup]="returnForm" (ngSubmit)="submitReturn()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Reason</mat-label>
+        <mat-select formControlName="reason">
+          <mat-option value="Damaged">Damaged</mat-option>
+          <mat-option value="Wrong Item">Wrong Item</mat-option>
+          <mat-option value="Not as Described">Not as Described</mat-option>
+          <mat-option value="Change of Mind">Change of Mind</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="4"></textarea>
+      </mat-form-field>
+      <div class="form-actions">
+        <button mat-raised-button color="warn" type="submit" [disabled]="returnForm.invalid">Submit Return</button>
+        <button mat-stroked-button type="button" (click)="showReturnForm = false">Cancel</button>
+      </div>
+    </form>
+  </mat-card>
+</div>
+<app-footer></app-footer>

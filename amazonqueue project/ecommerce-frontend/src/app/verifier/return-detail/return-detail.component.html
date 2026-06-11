@@ -1,0 +1,62 @@
+<app-nav></app-nav>
+<div class="page-container" *ngIf="returnRequest">
+  <a mat-button routerLink="/verifier/dashboard">← Back to Dashboard</a>
+
+  <div class="detail-header">
+    <h1>Return #{{ returnRequest.id }}</h1>
+    <span class="status-chip" [class]="'status-' + returnRequest.status">{{ returnRequest.status }}</span>
+  </div>
+
+  <!-- Return Details -->
+  <mat-card class="info-card">
+    <h2>Return Details</h2>
+    <p><strong>Customer:</strong> {{ returnRequest.customerName }} ({{ returnRequest.customerEmail }})</p>
+    <p><strong>Order:</strong> #{{ returnRequest.orderId }}</p>
+    <p><strong>Return Reason:</strong> {{ returnRequest.reason }}</p>
+    <p><strong>Description:</strong> {{ returnRequest.description }}</p>
+    <p><strong>Submitted:</strong> {{ returnRequest.createdAt | date:'medium' }}</p>
+  </mat-card>
+
+  <!-- Report Form — only if status is REQUESTED -->
+  <mat-card *ngIf="returnRequest.status === 'REQUESTED' && !submitted" class="report-form">
+    <h2>📋 Submit Verification Report</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Verification Status</mat-label>
+        <mat-select formControlName="verificationStatus">
+          <mat-option value="VERIFIED_GENUINE">✅ Verified Genuine — Product is damaged/wrong as claimed</mat-option>
+          <mat-option value="VERIFIED_FRAUD">❌ Verified Fraud — Return claim is fraudulent</mat-option>
+          <mat-option value="INCONCLUSIVE">⚠️ Inconclusive — Cannot determine</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Report Notes</mat-label>
+        <textarea matInput formControlName="notes" rows="5"
+                  placeholder="Describe your findings in detail..."></textarea>
+      </mat-form-field>
+
+      <div class="file-upload">
+        <label class="file-label">📎 Upload Report File (PDF or Image)</label>
+        <input type="file" accept=".pdf,image/*" (change)="onFileSelected($event)" class="file-input">
+        <p *ngIf="selectedFile" class="file-name">✅ Selected: {{ selectedFile.name }}</p>
+        <p *ngIf="!selectedFile" class="file-hint">Optional — attach supporting evidence</p>
+      </div>
+
+      <button mat-raised-button color="primary" type="submit"
+              [disabled]="form.invalid" class="submit-btn">
+        Submit Report to Admin
+      </button>
+    </form>
+  </mat-card>
+
+  <!-- Already submitted -->
+  <mat-card *ngIf="submitted || returnRequest.status !== 'REQUESTED'" class="submitted-card">
+    <h2>✅ Report Already Submitted</h2>
+    <p>This return is now under admin review. No further action needed from you.</p>
+    <p *ngIf="returnRequest.verificationStatus">
+      <strong>Your verdict:</strong> {{ returnRequest.verificationStatus }}
+    </p>
+  </mat-card>
+</div>
+<app-footer></app-footer>

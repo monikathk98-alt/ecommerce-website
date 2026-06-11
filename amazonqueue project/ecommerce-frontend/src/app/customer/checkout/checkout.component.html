@@ -1,0 +1,55 @@
+<app-nav></app-nav>
+<div class="page-container">
+
+  <div *ngIf="placedOrder" class="success-card">
+    <div class="success-icon">✅</div>
+    <h2>Order Placed Successfully!</h2>
+    <p>Order ID: <strong>#{{ placedOrder.id }}</strong></p>
+    <p>Total: <strong>₹{{ placedOrder.totalAmount | number:'1.2-2' }}</strong></p>
+    <div class="success-actions">
+      <a mat-raised-button color="primary" routerLink="/customer/orders">View Orders</a>
+      <a mat-stroked-button routerLink="/customer/products">Continue Shopping</a>
+    </div>
+  </div>
+
+  <div *ngIf="!placedOrder">
+    <h1>Checkout</h1>
+    <div class="checkout-layout">
+      <mat-card class="items-card">
+        <h2>Order Items</h2>
+        <div *ngFor="let item of cartItems" class="checkout-item">
+          <img [src]="item.productImageUrl || '/assets/images/default-product.svg'"
+               (error)="item.productImageUrl = '/assets/images/default-product.svg'"
+               [alt]="item.productName" class="item-img">
+          <div class="item-info">
+            <p class="item-name">{{ item.productName }}</p>
+            <p class="item-qty">Qty: {{ item.quantity }} × ₹{{ item.productPrice | number:'1.2-2' }}</p>
+          </div>
+          <p class="item-total">₹{{ item.subtotal | number:'1.2-2' }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="payment-card">
+        <h2>Payment</h2>
+        <div class="balance-row">
+          <span>Wallet Balance</span>
+          <span class="balance">₹{{ walletBalance | number:'1.2-2' }}</span>
+        </div>
+        <div class="total-row">
+          <span>Order Total</span>
+          <span class="total">₹{{ total | number:'1.2-2' }}</span>
+        </div>
+        <div *ngIf="!hasEnoughBalance" class="insufficient-msg">
+          ⚠️ Insufficient wallet balance. Please add money.
+          <a routerLink="/customer/wallet">Add Money →</a>
+        </div>
+        <button mat-raised-button color="primary" (click)="placeOrder()"
+                [disabled]="loading || !hasEnoughBalance || cartItems.length === 0" class="place-btn">
+          <mat-spinner *ngIf="loading" diameter="20" style="display:inline-block;margin-right:8px"></mat-spinner>
+          Place Order
+        </button>
+      </mat-card>
+    </div>
+  </div>
+</div>
+<app-footer></app-footer>

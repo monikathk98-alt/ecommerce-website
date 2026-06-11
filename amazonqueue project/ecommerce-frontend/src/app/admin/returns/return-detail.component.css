@@ -1,0 +1,17 @@
+.detail-header { display: flex; justify-content: space-between; align-items: center; margin: 16px 0 24px; }
+h1 { font-size: 28px; }
+.info-card, .verification-card, .reject-form, .pending-card, .result-card { margin-bottom: 20px; padding: 20px; }
+.info-card p, .verification-card p { margin-bottom: 10px; }
+.actions { display: flex; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+.full-width { width: 100%; margin-bottom: 16px; }
+.form-actions { display: flex; gap: 12px; }
+.file-row { margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; }
+.verify-badge { padding: 3px 10px; border-radius: 12px; font-weight: 600; font-size: 13px; }
+.verify-VERIFIED_GENUINE { background: #e8f5e9; color: #2e7d32; }
+.verify-VERIFIED_FRAUD { background: #ffebee; color: #b71c1c; }
+.verify-INCONCLUSIVE { background: #fff3e0; color: #e65100; }
+.pending-card { background: #fff8e1; color: #f57f17; }
+.result-card.accepted { background: #e8f5e9; }
+.result-card.accepted h3 { color: #2e7d32; }
+.result-card.rejected { background: #ffebee; }
+.result-card.rejected h3 { color: #b71c1c; }

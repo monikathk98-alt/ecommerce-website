@@ -1,0 +1,33 @@
+<app-nav></app-nav>
+<div class="page-container" *ngIf="product">
+  <a mat-button routerLink="/customer/products">← Back to Products</a>
+  <div class="detail-layout">
+    <div class="image-section">
+      <div class="product-placeholder-detail" [style.background]="getBgColor(product.category)">
+        <span class="placeholder-emoji-lg">{{ product.category === 'Electronics' ? '📱' : product.category === 'Laptops' ? '💻' : product.category === 'Footwear' ? '👟' : product.category === 'Clothing' ? '👕' : product.category === 'Kitchen' ? '🍳' : product.category === 'Furniture' ? '🪑' : product.category === 'Books & Gadgets' ? '📚' : '🛍️' }}</span>
+        <strong class="placeholder-name-lg">{{ product.name }}</strong>
+      </div>
+    </div>
+    <div class="info-section">
+      <p class="category-tag">{{ product.category }}</p>
+      <h1>{{ product.name }}</h1>
+      <p class="rating">⭐ {{ product.averageRating | number:'1.1-1' }} / 5.0</p>
+      <p class="price">₹{{ product.price | number:'1.2-2' }}</p>
+      <p class="description">{{ product.description }}</p>
+      <p class="stock" [class.out]="product.stockQuantity === 0">
+        {{ product.stockQuantity > 0 ? 'In Stock (' + product.stockQuantity + ' available)' : 'Out of Stock' }}
+      </p>
+
+      <div class="qty-selector" *ngIf="product.stockQuantity > 0">
+        <button mat-icon-button (click)="changeQty(-1)">−</button>
+        <span class="qty-value">{{ quantity }}</span>
+        <button mat-icon-button (click)="changeQty(1)">+</button>
+      </div>
+
+      <button mat-raised-button color="primary" (click)="addToCart()"
+              [disabled]="product.stockQuantity === 0 || loading" class="add-btn">
+        {{ loading ? 'Adding...' : 'Add to Cart' }}
+      </button>
+    </div>
+  </div>
+</div>

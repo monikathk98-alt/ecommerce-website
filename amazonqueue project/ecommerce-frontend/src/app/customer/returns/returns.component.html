@@ -1,0 +1,24 @@
+<app-nav></app-nav>
+<div class="page-container">
+  <h1>My Returns</h1>
+  <div *ngIf="returns.length === 0" class="empty-state">
+    <p>No return requests yet</p>
+    <a mat-button routerLink="/customer/orders">View Orders</a>
+  </div>
+  <mat-card *ngFor="let r of returns" class="return-card">
+    <div class="return-header">
+      <div>
+        <h3>Return for Order #{{ r.orderId }}</h3>
+        <p class="date">{{ r.createdAt | date:'medium' }}</p>
+      </div>
+      <span class="status-chip" [class]="'status-' + r.status">{{ r.status }}</span>
+    </div>
+    <p><strong>Reason:</strong> {{ r.reason }}</p>
+    <p><strong>Description:</strong> {{ r.description }}</p>
+    <p *ngIf="r.rejectionReason" class="rejection-reason">
+      <strong>Rejection Reason:</strong> {{ r.rejectionReason }}
+    </p>
+    <p *ngIf="r.verificationStatus"><strong>Verification:</strong> {{ r.verificationStatus }}</p>
+  </mat-card>
+</div>
+<app-footer></app-footer>

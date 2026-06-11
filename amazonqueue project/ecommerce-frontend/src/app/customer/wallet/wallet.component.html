@@ -1,0 +1,52 @@
+<app-nav></app-nav>
+<div class="page-container">
+  <h1>My Wallet</h1>
+
+  <div class="wallet-layout">
+    <mat-card class="balance-card">
+      <div class="balance-display">
+        <p class="balance-label">Current Balance</p>
+        <p class="balance-amount">₹{{ balance | number:'1.2-2' }}</p>
+      </div>
+      <form [formGroup]="addForm" (ngSubmit)="addMoney()" class="add-money-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Amount to Add (₹)</mat-label>
+          <input matInput formControlName="amount" type="number" min="1">
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="addForm.invalid" class="full-width">
+          Add Money
+        </button>
+      </form>
+    </mat-card>
+
+    <mat-card class="transactions-card">
+      <h2>Transaction History</h2>
+      <div *ngIf="transactions.length === 0" class="empty-state">No transactions yet</div>
+      <table mat-table [dataSource]="transactions" *ngIf="transactions.length > 0">
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>Date</th>
+          <td mat-cell *matCellDef="let tx">{{ tx.createdAt | date:'short' }}</td>
+        </ng-container>
+        <ng-container matColumnDef="description">
+          <th mat-header-cell *matHeaderCellDef>Description</th>
+          <td mat-cell *matCellDef="let tx">{{ tx.description }}</td>
+        </ng-container>
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>Type</th>
+          <td mat-cell *matCellDef="let tx">
+            <span class="tx-type" [class]="'tx-' + tx.type">{{ tx.type }}</span>
+          </td>
+        </ng-container>
+        <ng-container matColumnDef="amount">
+          <th mat-header-cell *matHeaderCellDef>Amount</th>
+          <td mat-cell *matCellDef="let tx" [class]="tx.type === 'DEBIT' ? 'debit' : 'credit'">
+            {{ tx.type === 'DEBIT' ? '-' : '+' }}₹{{ tx.amount | number:'1.2-2' }}
+          </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </mat-card>
+  </div>
+</div>
+<app-footer></app-footer>

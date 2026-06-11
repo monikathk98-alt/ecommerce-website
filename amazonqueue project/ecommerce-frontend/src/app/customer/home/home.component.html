@@ -1,0 +1,47 @@
+<app-nav></app-nav>
+
+<div class="hero-banner">
+  <div class="hero-content">
+    <h1>Welcome to ShopEasy</h1>
+    <p>Discover amazing products at great prices</p>
+    <a mat-raised-button color="accent" routerLink="/customer/products">Shop Now</a>
+  </div>
+</div>
+
+<div class="page-container">
+  <section *ngIf="categories.length > 0" class="categories-section">
+    <h2>Shop by Category</h2>
+    <div class="category-chips">
+      <a *ngFor="let cat of categories" mat-stroked-button
+         [routerLink]="['/customer/products']" [queryParams]="{category: cat}" class="cat-chip">
+        {{ cat }}
+      </a>
+    </div>
+  </section>
+
+  <section class="featured-section">
+    <h2>Featured Products</h2>
+    <div *ngIf="featuredProducts.length === 0" class="empty-state">
+      <p>No products available yet. Check back soon!</p>
+    </div>
+    <div class="card-grid">
+      <mat-card *ngFor="let product of featuredProducts" class="product-card">
+        <div class="product-placeholder" [style.background]="getBgColor(product.category)">
+          <span class="placeholder-emoji">{{ product.category === 'Electronics' ? '📱' : product.category === 'Laptops' ? '💻' : product.category === 'Footwear' ? '👟' : product.category === 'Clothing' ? '👕' : product.category === 'Kitchen' ? '🍳' : product.category === 'Furniture' ? '🪑' : product.category === 'Books & Gadgets' ? '📚' : '🛍️' }}</span>
+          <strong class="placeholder-name">{{ product.name }}</strong>
+        </div>
+        <mat-card-content>
+          <h3>{{ product.name }}</h3>
+          <p class="category-tag">{{ product.category }}</p>
+          <p class="price">₹{{ product.price | number:'1.2-2' }}</p>
+          <p class="rating">⭐ {{ product.averageRating | number:'1.1-1' }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          <a mat-button color="primary" [routerLink]="['/customer/products', product.id]">View</a>
+          <button mat-raised-button color="primary" (click)="addToCart(product)">Add to Cart</button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </section>
+</div>
+<app-footer></app-footer>
